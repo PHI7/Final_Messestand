@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23F7991C'/><text x='50' y='70' font-size='60' font-family='Arial, sans-serif' font-weight='bold' text-anchor='middle' fill='%23000'>a</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111111" />
+    <meta
+      name="description"
+      content="Eine Einladung, die selbst ein Event ist."
+    />
+    <title>Audible | Der Pitch</title>
+    <!-- Fonts: Cinzel for the 'Elvish/Magic' feel, Inter for readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              audible: {
+                orange: '#F7991C',
+                fire: '#ff5500', 
+                dark: '#050505', // Darker for better contrast with glow
+                grey: '#292929',
+              }
+            },
+            fontFamily: {
+              fantasy: ['Cinzel', 'serif'],
+              sans: ['Inter', 'sans-serif'],
+            },
+            animation: {
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'fire-pulse': 'fireGlow 3s ease-in-out infinite alternate',
+            },
+            keyframes: {
+              fireGlow: {
+                '0%': { 
+                  textShadow: '0 0 2px #c2410c, 0 0 5px #F7991C',
+                  borderColor: 'rgba(247, 153, 28, 0.3)',
+                  boxShadow: '0 0 5px rgba(247, 153, 28, 0.1), inset 0 0 5px rgba(247, 153, 28, 0.1)'
+                },
+                '100%': { 
+                  textShadow: '0 0 5px #F7991C, 0 0 15px #ffb347, 0 0 20px #ff5500',
+                  borderColor: 'rgba(247, 153, 28, 0.8)',
+                  boxShadow: '0 0 15px rgba(247, 153, 28, 0.4), inset 0 0 10px rgba(247, 153, 28, 0.2)'
+                },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #050505;
+        color: #EAEAEA;
+        overflow-x: hidden;
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #111111; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #F7991C; 
+      }
+      
+      /* The Ring Fire Card Style */
+      .fire-card {
+        background: transparent; /* No grey background */
+        border: 1px solid rgba(247, 153, 28, 0.3);
+        /* The glow animation is applied via Tailwind utility 'animate-fire-pulse' in the component */
+      }
+
+      /* Specific text glow for the 'Elvish' feel */
+      .fire-text {
+        color: #F7991C;
+        /* Fallback if animation not supported */
+        text-shadow: 0 0 5px #F7991C;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.25",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
